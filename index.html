@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanishq Pahade | AI & Data Science Developer</title>
+  <meta name="description" content="Portfolio of Tanishq Pahade – AI & Data Science undergraduate skilled in Python, ML, FinTech AI systems, and data analytics. Open to consulting and tech opportunities." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+          colors: {
+            primary: {
+              50:  '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+            accent: {
+              cyan:   '#06b6d4',
+              violet: '#7c3aed',
+              pink:   '#ec4899',
+              emerald:'#10b981',
+            },
+            dark: {
+              950: '#020409',
+              900: '#0a0e1a',
+              800: '#0f1629',
+              700: '#141d35',
+              600: '#1a2545',
+            },
+          },
+          animation: {
+            'float':       'float 6s ease-in-out infinite',
+            'pulse-slow':  'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'slide-up':    'slideUp 0.6s ease forwards',
+            'fade-in':     'fadeIn 0.8s ease forwards',
+            'glow':        'glow 2s ease-in-out infinite alternate',
+            'spin-slow':   'spin 20s linear infinite',
+            'border-spin': 'borderSpin 3s linear infinite',
+          },
+          keyframes: {
+            float:      { '0%,100%': { transform:'translateY(0px)' }, '50%': { transform:'translateY(-20px)' } },
+            slideUp:    { '0%':   { opacity:'0', transform:'translateY(40px)' }, '100%': { opacity:'1', transform:'translateY(0)' } },
+            fadeIn:     { '0%':   { opacity:'0' }, '100%': { opacity:'1' } },
+            glow:       { '0%':   { boxShadow:'0 0 20px rgba(99,102,241,0.3)' }, '100%': { boxShadow:'0 0 40px rgba(99,102,241,0.8)' } },
+            borderSpin: { '0%':   { backgroundPosition:'0% 50%' }, '100%': { backgroundPosition:'200% 50%' } },
+          },
+          backgroundSize: { '200%': '200%' },
+        },
+      },
+    };
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: #020409; color: #e2e8f0; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0e1a; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #6366f1, #7c3aed); border-radius: 3px; }
+
+    .glass {
+      background: rgba(15, 22, 41, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(99,102,241,0.15);
+    }
+    .glass-hover:hover {
+      background: rgba(15, 22, 41, 0.9);
+      border-color: rgba(99,102,241,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(99,102,241,0.2);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8 0%, #06b6d4 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gradient-text-2 {
+      background: linear-gradient(135deg, #6366f1, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .btn-gradient {
+      position: relative;
+      background: linear-gradient(135deg, #6366f1, #7c3aed, #06b6d4);
+      background-size: 200%;
+      animation: borderSpin 3s linear infinite;
+      transition: all 0.3s ease;
+    }
+    .btn-gradient:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(99,102,241,0.6); }
+    @keyframes borderSpin { 0% { background-position:0% 50%; } 100% { background-position:200% 50%; } }
+    @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-20px); } }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    .orb {
+      position:absolute; border-radius:50%; filter:blur(80px); opacity:0.18; pointer-events:none; animation: float 8s ease-in-out infinite;
+    }
+    .skill-pill {
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.25);
+      transition: all 0.3s ease;
+    }
+    .skill-pill:hover {
+      background: rgba(99,102,241,0.25);
+      border-color: #6366f1;
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(99,102,241,0.3);
+    }
+    .reveal { opacity:0; transform:translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .nav-link::after { content:''; display:block; height:2px; width:0; background: linear-gradient(90deg, #6366f1, #06b6d4); transition: width 0.3s ease; }
+    .nav-link:hover::after { width:100%; }
+    .cursor { display:inline-block; width:3px; height:1.2em; background:#6366f1; margin-left:2px; animation:blink 1s step-end infinite; vertical-align:text-bottom; }
+    .tag { font-size:0.7rem; padding:2px 10px; border-radius:999px; background: rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.3); color:#06b6d4; }
+    .stat-card { transition:all 0.3s ease; }
+    .stat-card:hover { transform:scale(1.05); }
+    .avatar-ring { background: conic-gradient(from 0deg, #6366f1, #7c3aed, #06b6d4, #ec4899, #6366f1); animation: spin 4s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    #mobile-menu { transition: max-height 0.4s ease, opacity 0.4s ease; max-height:0; overflow:hidden; opacity:0; }
+    #mobile-menu.open { max-height:400px; opacity:1; }
+    #particle-canvas { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+    .progress-bar { height:4px; border-radius:9999px; background: linear-gradient(90deg, #6366f1, #06b6d4); transition: width 1.5s ease; }
+    .cert-card { transition:all 0.3s ease; }
+    .cert-card:hover { transform:translateY(-6px) scale(1.02); }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="font-mono text-xl font-bold gradient-text tracking-tight">&lt;TP /&gt;</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#about"     class="nav-link hover:text-white transition-colors">About</a>
+        <a href="#skills"    class="nav-link hover:text-white transition-colors">Skills</a>
+        <a href="#projects"  class="nav-link hover:text-white transition-colors">Projects</a>
+        <a href="#certs"     class="nav-link hover:text-white transition-colors">Certifications</a>
+        <a href="#activities" class="nav-link hover:text-white transition-colors">Activities</a>
+        <a href="#contact"   class="nav-link hover:text-white transition-colors">Contact</a>
+      </div>
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 btn-gradient text-white text-sm font-semibold px-5 py-2.5 rounded-full">
+        <span>Hire Me</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+      <button id="hamburger" class="md:hidden text-slate-300 hover:text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden glass border-t border-white/5 px-6 pb-4 space-y-3">
+      <a href="#about"      class="block py-2 text-slate-300 hover:text-white transition-colors">About</a>
+      <a href="#skills"     class="block py-2 text-slate-300 hover:text-white transition-colors">Skills</a>
+      <a href="#projects"   class="block py-2 text-slate-300 hover:text-white transition-colors">Projects</a>
+      <a href="#certs"      class="block py-2 text-slate-300 hover:text-white transition-colors">Certifications</a>
+      <a href="#activities" class="block py-2 text-slate-300 hover:text-white transition-colors">Activities</a>
+      <a href="#contact"    class="block py-2 text-slate-300 hover:text-white transition-colors">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="hero_bg.jpg" alt="AI neural background" class="w-full h-full object-cover opacity-25" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#020409]/70 via-[#020409]/50 to-[#020409]"></div>
+    </div>
+    <canvas id="particle-canvas" class="z-0"></canvas>
+    <div class="orb w-96 h-96 bg-indigo-600 top-20 -left-24 z-0" style="animation-delay:0s"></div>
+    <div class="orb w-72 h-72 bg-violet-700 bottom-40 right-10 z-0" style="animation-delay:2s"></div>
+    <div class="orb w-52 h-52 bg-cyan-500 top-1/2 right-1/3 z-0" style="animation-delay:4s"></div>
+
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+      <div class="flex justify-center mb-8">
+        <div class="relative">
+          <div class="avatar-ring w-36 h-36 rounded-full p-[3px]">
+            <div class="w-full h-full rounded-full bg-[#0a0e1a] flex items-center justify-center text-5xl font-black gradient-text select-none">TP</div>
+          </div>
+          <div class="absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-500 rounded-full border-2 border-[#020409] flex items-center justify-center">
+            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3 font-mono text-cyan-400 text-sm tracking-widest uppercase">&gt; Hello, World! I'm —</div>
+      <h1 class="text-5xl md:text-7xl font-black mb-4 leading-tight">
+        <span class="gradient-text">Tanishq</span><span class="text-white"> Pahade</span>
+      </h1>
+      <div class="text-xl md:text-2xl font-semibold text-slate-300 mb-6 h-10 flex items-center justify-center gap-2">
+        <span id="typewriter-text"></span><span class="cursor"></span>
+      </div>
+      <p class="text-slate-400 max-w-xl mx-auto text-base leading-relaxed mb-10">
+        AI & Data Science undergraduate crafting intelligent systems — from agentic FinTech platforms to ML-powered travel assistants.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
+        <a href="#projects" class="btn-gradient text-white font-semibold px-8 py-3.5 rounded-full shadow-lg">View My Work ↓</a>
+        <a href="#contact" class="glass glass-hover text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-300">Get In Touch</a>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6">
+        <div class="stat-card glass rounded-2xl px-6 py-4 text-center min-w-[110px]">
+          <div class="text-3xl font-black gradient-text">3+</div>
+          <div class="text-xs text-slate-400 mt-1">Projects Built</div>
+        </div>
+        <div class="stat-card glass rounded-2xl px-6 py-4 text-center min-w-[110px]">
+          <div class="text-3xl font-black gradient-text">3</div>
+          <div class="text-xs text-slate-400 mt-1">Certifications</div>
+        </div>
+        <div class="stat-card glass rounded-2xl px-6 py-4 text-center min-w-[110px]">
+          <div class="text-3xl font-black gradient-text">Top 20</div>
+          <div class="text-xs text-slate-400 mt-1">NEC IIT Bombay</div>
+        </div>
+        <div class="stat-card glass rounded-2xl px-6 py-4 text-center min-w-[110px]">
+          <div class="text-3xl font-black gradient-text">2x</div>
+          <div class="text-xs text-slate-400 mt-1">Prize Winner</div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-xs text-slate-500 font-mono">scroll</span>
+      <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="relative py-28 px-6 overflow-hidden">
+    <div class="orb w-80 h-80 bg-indigo-700 -top-20 -right-20 opacity-10"></div>
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="font-mono text-cyan-400 text-sm tracking-widest uppercase mb-3">// who_am_i</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">About <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="reveal space-y-6">
+          <p class="text-slate-300 text-lg leading-relaxed">
+            I'm a <span class="text-indigo-400 font-semibold">B.Tech AI & Data Science</span> student at Sanjivani University (2024–2028), passionate about building <span class="text-cyan-400 font-semibold">intelligent systems</span> that solve real-world problems.
+          </p>
+          <p class="text-slate-400 leading-relaxed">
+            From architecting multi-agent FinTech platforms with Node.js & Python, to training ML models for travel recommendations — I love the full-stack of AI development. I blend strong <span class="text-white font-medium">analytical thinking</span> with <span class="text-white font-medium">practical engineering</span> to ship end-to-end solutions.
+          </p>
+          <p class="text-slate-400 leading-relaxed">
+            Beyond code, I'm a Campus Ambassador at IIT Kanpur Udghosh, an active member of Sanjivani's Research & Development Committee, and a <span class="text-pink-400 font-medium">Top-20 finisher</span> in IIT Bombay's National Entrepreneurship Challenge.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <span class="skill-pill text-slate-300 text-sm px-4 py-2 rounded-full flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+              Kopargaon, Maharashtra
+            </span>
+            <span class="skill-pill text-slate-300 text-sm px-4 py-2 rounded-full flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Sanjivani University 2024–28
+            </span>
+            <span class="skill-pill text-slate-300 text-sm px-4 py-2 rounded-full flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Open to Opportunities
+            </span>
+          </div>
+        </div>
+
+        <div class="reveal space-y-5">
+          <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-2">
+            <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            Education
+          </h3>
+          <div class="glass rounded-2xl p-5 glass-hover transition-all duration-300">
+            <div class="flex items-start justify-between mb-2">
+              <div>
+                <div class="font-bold text-white">B.Tech — AI & Data Science</div>
+                <div class="text-indigo-400 text-sm font-medium">Sanjivani University</div>
+              </div>
+              <span class="tag">2024–2028</span>
+            </div>
+            <div class="h-1 w-full bg-[#1a2545] rounded-full mt-3 overflow-hidden">
+              <div class="progress-bar" data-width="25"></div>
+            </div>
+            <div class="text-xs text-slate-500 mt-1">Year 1 / 4 · In Progress</div>
+          </div>
+          <div class="glass rounded-2xl p-5 glass-hover transition-all duration-300">
+            <div class="flex items-start justify-between mb-1">
+              <div>
+                <div class="font-bold text-white">Senior Secondary (XII) — Science</div>
+                <div class="text-indigo-400 text-sm font-medium">Atma Malik International School, Kokamthan</div>
+              </div>
+              <span class="tag">2024</span>
+            </div>
+            <div class="text-slate-400 text-sm mt-1">Maharashtra State Board · <span class="text-white font-semibold">60.61%</span></div>
+          </div>
+          <div class="glass rounded-2xl p-5 glass-hover transition-all duration-300">
+            <div class="flex items-start justify-between mb-1">
+              <div>
+                <div class="font-bold text-white">Secondary (X)</div>
+                <div class="text-indigo-400 text-sm font-medium">Shri Sharda English Medium School, Kopargaon</div>
+              </div>
+              <span class="tag">2022</span>
+            </div>
+            <div class="text-slate-400 text-sm mt-1">Maharashtra State Board · <span class="text-emerald-400 font-semibold">92.40%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="relative py-28 px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0f1629]/30 to-transparent pointer-events-none"></div>
+    <div class="orb w-96 h-96 bg-violet-700 -bottom-20 -left-20 opacity-10"></div>
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="font-mono text-cyan-400 text-sm tracking-widest uppercase mb-3">// tech_stack</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">My <span class="gradient-text">Skills</span></h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Languages -->
+        <div class="reveal glass rounded-3xl p-8 glass-hover transition-all duration-300">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600/20 flex items-center justify-center">
+              <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            </div>
+            <h3 class="font-bold text-white text-lg">Languages & Tools</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Python</span><span class="text-indigo-400 font-mono">85%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="85"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">R Programming</span><span class="text-indigo-400 font-mono">65%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="65"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">MS Excel</span><span class="text-indigo-400 font-mono">80%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="80"></div></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6">
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Python</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">R</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Node.js</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">TypeScript</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">FastAPI</span>
+          </div>
+        </div>
+
+        <!-- Data & AI -->
+        <div class="reveal glass rounded-3xl p-8 glass-hover transition-all duration-300">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+            </div>
+            <h3 class="font-bold text-white text-lg">Data & AI</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Data Cleaning</span><span class="text-cyan-400 font-mono">80%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="80"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Predictive Analytics</span><span class="text-cyan-400 font-mono">70%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="70"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Machine Learning</span><span class="text-cyan-400 font-mono">72%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="72"></div></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6">
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Data Cleaning</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">ML Modeling</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Predictive Analytics</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Data Viz</span>
+          </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="reveal glass rounded-3xl p-8 glass-hover transition-all duration-300">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center">
+              <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="font-bold text-white text-lg">Analytics & Reporting</h3>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Tableau</span><span class="text-pink-400 font-mono">75%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="75"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Google Analytics</span><span class="text-pink-400 font-mono">78%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="78"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1"><span class="text-slate-300">Report Writing</span><span class="text-pink-400 font-mono">85%</span></div>
+              <div class="h-2 bg-[#1a2545] rounded-full overflow-hidden"><div class="progress-bar rounded-full" data-width="85"></div></div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 mt-6">
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Tableau</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Google Analytics</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Report Writing</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Next.js</span>
+            <span class="skill-pill text-xs text-slate-300 px-3 py-1.5 rounded-full">Firebase</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="relative py-28 px-6 overflow-hidden">
+    <div class="orb w-80 h-80 bg-cyan-500 top-0 right-0 opacity-10"></div>
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="font-mono text-cyan-400 text-sm tracking-widest uppercase mb-3">// selected_projects</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">What I've <span class="gradient-text">Built</span></h2>
+      </div>
+      <div class="space-y-8">
+
+        <!-- P1: Agentic -->
+        <div class="reveal glass rounded-3xl p-8 md:p-10 glass-hover transition-all duration-300 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-600/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+          <div class="flex flex-col md:flex-row md:items-start gap-6">
+            <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-600/30">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <h3 class="text-xl md:text-2xl font-bold text-white">Agentic Portfolio Management System</h3>
+                <span class="text-xs font-mono bg-indigo-600/20 text-indigo-400 border border-indigo-600/30 px-3 py-1 rounded-full">FinTech · AI</span>
+                <span class="text-xs font-mono bg-[#1a2545] text-slate-400 px-3 py-1 rounded-full">Jan – Feb 2026</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed mb-5">Built a <span class="text-white font-medium">multi-service agentic AI</span> portfolio management system that simulates trading decisions in a paper-trading environment. Designed modular agents for signal generation, risk management, portfolio construction, and real-time decision feedback.</p>
+              <ul class="space-y-2 mb-6">
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-emerald-400 mt-1">▸</span> Node.js + TypeScript backend, Python FastAPI agent service, Next.js dashboard frontend</li>
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-emerald-400 mt-1">▸</span> Exposed REST APIs tracking open positions, PnL, risk metrics & agent decisions in real time</li>
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-emerald-400 mt-1">▸</span> End-to-end flow: data → agents → decisions → storage → dashboard visualization</li>
+              </ul>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">REST API</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P2: Trip Planner -->
+        <div class="reveal glass rounded-3xl p-8 md:p-10 glass-hover transition-all duration-300 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+          <div class="flex flex-col md:flex-row md:items-start gap-6">
+            <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center shadow-lg shadow-cyan-500/30">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <h3 class="text-xl md:text-2xl font-bold text-white">AI Trip Planner</h3>
+                <span class="text-xs font-mono bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 px-3 py-1 rounded-full">ML · Web App</span>
+                <span class="text-xs font-mono bg-[#1a2545] text-slate-400 px-3 py-1 rounded-full">Mar – Jun 2025</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed mb-5">An <span class="text-white font-medium">AI-powered travel assistant</span> that suggests destinations and itineraries based on user budget, daily spending limits, and personal interests — with integrated ride and stay booking.</p>
+              <ul class="space-y-2 mb-6">
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-cyan-400 mt-1">▸</span> Reduced trip planning effort by <span class="text-white font-semibold">50%</span></li>
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-cyan-400 mt-1">▸</span> Trained ML model on travel datasets to predict optimal locations</li>
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-cyan-400 mt-1">▸</span> Implemented budget-based filtering and interest-based ranking algorithms</li>
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-cyan-400 mt-1">▸</span> Deployed as interactive web page for real-time trip planning</li>
+              </ul>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag">Python</span><span class="tag">Machine Learning</span><span class="tag">Web App</span><span class="tag">Budget Filtering</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- P3: MediFy -->
+        <div class="reveal glass rounded-3xl p-8 md:p-10 glass-hover transition-all duration-300 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+          <div class="flex flex-col md:flex-row md:items-start gap-6">
+            <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-emerald-500/30">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-3 mb-3">
+                <h3 class="text-xl md:text-2xl font-bold text-white">MediFy — Future of Connected Healthcare</h3>
+                <span class="text-xs font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full">HealthTech · Mobile</span>
+                <span class="text-xs font-mono bg-[#1a2545] text-slate-400 px-3 py-1 rounded-full">Aug 2024 – Present</span>
+              </div>
+              <p class="text-slate-400 leading-relaxed mb-5">A comprehensive healthcare platform revolutionizing patient-doctor connectivity. Streamlines seeking and receiving medical treatment <span class="text-white font-medium">via smart devices</span>, with appointment reminders, secure communication, and patient feedback.</p>
+              <ul class="space-y-2 mb-6">
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-emerald-400 mt-1">▸</span> Designed & implemented secure patient-doctor communication modules</li>
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-emerald-400 mt-1">▸</span> Integrated Firebase backend for data storage and retrieval</li>
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-emerald-400 mt-1">▸</span> Enhanced UX with intuitive navigation and appointment reminders</li>
+                <li class="flex items-start gap-2 text-sm text-slate-400"><span class="text-emerald-400 mt-1">▸</span> Added patient feedback system for doctors</li>
+              </ul>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag">Firebase</span><span class="tag">Healthcare</span><span class="tag">Mobile App</span><span class="tag">UX Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs" class="relative py-28 px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#0f1629]/20 to-transparent pointer-events-none"></div>
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="font-mono text-cyan-400 text-sm tracking-widest uppercase mb-3">// certifications</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">Certified <span class="gradient-text">Skills</span></h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="reveal cert-card glass rounded-3xl p-7 border border-indigo-600/15 hover:border-indigo-600/40 transition-all duration-300">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-black text-white text-lg shadow-md shadow-indigo-600/30">IBM</div>
+            <div>
+              <div class="font-bold text-white">Data Visualization</div>
+              <div class="text-indigo-400 text-xs font-mono">IBM · Virtual</div>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">Developed strong visualization techniques using data storytelling and analytical tools.</p>
+          <div class="flex items-center justify-between">
+            <span class="tag">Nov 2024 – Feb 2025</span>
+            <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          </div>
+        </div>
+
+        <div class="reveal cert-card glass rounded-3xl p-7 border border-cyan-500/15 hover:border-cyan-500/40 transition-all duration-300">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center font-black text-white text-xs shadow-md shadow-cyan-500/30">GA</div>
+            <div>
+              <div class="font-bold text-white">Google Analytics</div>
+              <div class="text-cyan-400 text-xs font-mono">Google · Virtual</div>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">Acquired proficiency in web analytics, traffic analysis, and performance measurement.</p>
+          <div class="flex items-center justify-between">
+            <span class="tag">Jun – Jul 2024</span>
+            <svg class="w-5 h-5 text-cyan-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          </div>
+        </div>
+
+        <div class="reveal cert-card glass rounded-3xl p-7 border border-emerald-500/15 hover:border-emerald-500/40 transition-all duration-300">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-emerald-500 flex items-center justify-center font-black text-white shadow-md shadow-emerald-500/30">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.958 3.403 5.958h2.034v-2.867s-.109-3.405 3.35-3.405h5.766s3.24.052 3.24-3.13V3.13S18.28 0 11.914 0zm-3.208 1.81a1.044 1.044 0 110 2.088 1.044 1.044 0 010-2.087zm3.294 16.38h5.814s3.9-.445 3.9-6.625c0-6.18-3.403-5.958-3.403-5.958h-2.034v2.867s.109 3.405-3.35 3.405H7.16s-3.24-.052-3.24 3.13v5.051s-.492 3.74 5.874 3.74h.006c6.094 0 5.714-2.61 5.714-2.61v-2.752H9.7v-.826h5.814z"/></svg>
+            </div>
+            <div>
+              <div class="font-bold text-white">Introduction To Python</div>
+              <div class="text-emerald-400 text-xs font-mono">IBM · Virtual</div>
+            </div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4">Gained foundational programming skills with hands-on projects and real-world applications.</p>
+          <div class="flex items-center justify-between">
+            <span class="tag">Aug – Nov 2024</span>
+            <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES & ACHIEVEMENTS -->
+  <section id="activities" class="relative py-28 px-6 overflow-hidden">
+    <div class="orb w-96 h-96 bg-pink-500 -left-20 top-1/2 opacity-8"></div>
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal text-center mb-16">
+        <p class="font-mono text-cyan-400 text-sm tracking-widest uppercase mb-3">// extracurricular &amp; achievements</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white">Beyond the <span class="gradient-text">Code</span></h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <!-- Activities -->
+        <div class="reveal space-y-5">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span class="w-2 h-6 bg-gradient-to-b from-indigo-500 to-violet-600 rounded-full"></span>
+            Extracurricular Activities
+          </h3>
+          <div class="glass rounded-2xl p-6 glass-hover transition-all duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-indigo-600/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white mb-1">R&D Committee Member</div>
+                <div class="text-indigo-400 text-sm font-mono mb-2">Sanjivani University</div>
+                <p class="text-slate-400 text-sm leading-relaxed">Organized <span class="text-white font-medium">3 major college events</span>, 1 technical workshop, and multiple pitching competitions to promote innovation and student engagement.</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-6 glass-hover transition-all duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white mb-1">Campus Ambassador</div>
+                <div class="text-cyan-400 text-sm font-mono mb-2">IIT Kanpur · Udghosh Festival</div>
+                <p class="text-slate-400 text-sm leading-relaxed">Representing and promoting Udghosh — IIT Kanpur's annual festival. Driving student participation, managing outreach campaigns and campus community engagement.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="reveal space-y-5">
+          <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+            <span class="w-2 h-6 bg-gradient-to-b from-pink-500 to-violet-600 rounded-full"></span>
+            Achievements & Awards
+          </h3>
+          <div class="glass rounded-2xl p-6 glass-hover transition-all duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-yellow-500/15 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white mb-1">🏆 Top 20 — NEC 2024 Basic Track</div>
+                <div class="text-yellow-400 text-sm font-mono mb-2">IIT Bombay · National Entrepreneurship Challenge</div>
+                <p class="text-slate-400 text-sm">Achieved Top 20 position among thousands of student entrepreneurs nationwide.</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-6 glass-hover transition-all duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-600/15 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white mb-1">🥉 3rd Prize — Web Dev Competition</div>
+                <div class="text-amber-500 text-sm font-mono mb-2">Sanjivani University</div>
+                <p class="text-slate-400 text-sm">Won 3rd prize in the inter-college web development competition.</p>
+              </div>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-6 glass-hover transition-all duration-300">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-amber-600/15 flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <div>
+                <div class="font-semibold text-white mb-1">🥉 3rd Prize — Idea Pitching Competition</div>
+                <div class="text-amber-500 text-sm font-mono mb-2">Sanjivani University + FinTech Events</div>
+                <p class="text-slate-400 text-sm">Won 3rd prize plus multiple participation certificates in finance simulation competitions and fintech events.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative py-28 px-6 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0f1629]/40 to-transparent pointer-events-none"></div>
+    <div class="orb w-80 h-80 bg-indigo-600 -right-10 bottom-0 opacity-15"></div>
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="reveal mb-12">
+        <p class="font-mono text-cyan-400 text-sm tracking-widest uppercase mb-3">// get_in_touch</p>
+        <h2 class="text-4xl md:text-5xl font-black text-white mb-4">Let's <span class="gradient-text">Connect</span></h2>
+        <p class="text-slate-400 text-lg leading-relaxed">Open to internships, freelance projects, and exciting collaborations. Let's build something intelligent together!</p>
+      </div>
+      <div class="reveal glass rounded-3xl p-10 mb-8">
+        <div class="grid sm:grid-cols-3 gap-6 mb-8">
+          <a href="mailto:tanishq.pahade24@sanjivani.edu.in" class="flex flex-col items-center gap-3 p-5 rounded-2xl bg-[#141d35]/50 hover:bg-indigo-600/10 border border-white/5 hover:border-indigo-600/30 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-xl bg-indigo-600/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 mb-0.5">Email</div>
+              <div class="text-white text-xs font-medium break-all">tanishq.pahade24@sanjivani.edu.in</div>
+            </div>
+          </a>
+          <a href="tel:+919307120737" class="flex flex-col items-center gap-3 p-5 rounded-2xl bg-[#141d35]/50 hover:bg-cyan-500/10 border border-white/5 hover:border-cyan-500/30 transition-all duration-300 group">
+            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+              <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 mb-0.5">Phone</div>
+              <div class="text-white text-sm font-medium">+91 9307120737</div>
+            </div>
+          </a>
+          <div class="flex flex-col items-center gap-3 p-5 rounded-2xl bg-[#141d35]/50 border border-white/5 transition-all duration-300">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 mb-0.5">Location</div>
+              <div class="text-white text-sm font-medium">Kopargaon, Maharashtra 🇮🇳</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="mailto:tanishq.pahade24@sanjivani.edu.in" class="btn-gradient text-white font-semibold px-8 py-3.5 rounded-full text-center shadow-lg">Send Me An Email ✉️</a>
+          <a href="tel:+919307120737" class="glass glass-hover text-white font-semibold px-8 py-3.5 rounded-full text-center transition-all duration-300">Call Me 📞</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-8 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-slate-500 text-sm">
+      <div class="font-mono gradient-text-2 font-bold text-base">&lt;TP /&gt;</div>
+      <div>© 2026 Tanishq Pahade · Built with ❤️ &amp; AI</div>
+      <div class="flex gap-4">
+        <a href="mailto:tanishq.pahade24@sanjivani.edu.in" class="hover:text-indigo-400 transition-colors">Email</a>
+        <span>·</span>
+        <a href="tel:+919307120737" class="hover:text-indigo-400 transition-colors">Phone</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.classList.add('glass', 'shadow-xl');
+      } else {
+        navbar.classList.remove('glass', 'shadow-xl');
+      }
+    });
+
+    // Hamburger
+    document.getElementById('hamburger').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+    });
+
+    // Typewriter
+    const phrases = [
+      'AI & Data Science Student 🤖',
+      'ML Engineer in the Making ⚙️',
+      'FinTech AI Builder 📈',
+      'Data Storyteller 📊',
+      'Problem Solver 🧠',
+    ];
+    let pIdx = 0, cIdx = 0, deleting = false;
+    const tw = document.getElementById('typewriter-text');
+    function typewrite() {
+      const phrase = phrases[pIdx];
+      if (!deleting) {
+        tw.textContent = phrase.slice(0, ++cIdx);
+        if (cIdx === phrase.length) { deleting = true; setTimeout(typewrite, 1800); return; }
+      } else {
+        tw.textContent = phrase.slice(0, --cIdx);
+        if (cIdx === 0) { deleting = false; pIdx = (pIdx + 1) % phrases.length; }
+      }
+      setTimeout(typewrite, deleting ? 45 : 90);
+    }
+    typewrite();
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Progress bars
+    const pbObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.width = (e.target.dataset.width || '0') + '%';
+          pbObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll('.progress-bar').forEach(bar => {
+      bar.style.width = '0%';
+      pbObs.observe(bar);
+    });
+
+    // Particle canvas
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.r = Math.random() * 1.5 + 0.3;
+        this.vx = (Math.random() - 0.5) * 0.3;
+        this.vy = (Math.random() - 0.5) * 0.3;
+        this.maxLife = Math.random() * 200 + 100;
+        this.age = 0;
+        this.color = Math.random() > 0.5 ? '99,102,241' : '6,182,212';
+      }
+      update() {
+        this.x += this.vx; this.y += this.vy; this.age++;
+        if (this.age > this.maxLife || this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+      }
+      draw() {
+        const alpha = Math.sin((this.age / this.maxLife) * Math.PI) * 0.6;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${this.color},${alpha})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 100) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(99,102,241,${0.08 * (1 - dist / 100)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animLoop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => { p.update(); p.draw(); });
+      drawConnections();
+      requestAnimationFrame(animLoop);
+    }
+    animLoop();
+
+    // Mouse parallax on orbs
+    document.addEventListener('mousemove', e => {
+      const orbs = document.querySelectorAll('.orb');
+      const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+      orbs.forEach((orb, i) => {
+        const factor = (i % 2 === 0 ? 0.015 : -0.01);
+        orb.style.transform = `translate(${(e.clientX - cx) * factor}px, ${(e.clientY - cy) * factor}px)`;
+      });
+    });
+  </script>
+
+</body>
+</html>
